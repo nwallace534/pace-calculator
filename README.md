@@ -1,1 +1,1 @@
-# Yo
+# Init Pace calculator
