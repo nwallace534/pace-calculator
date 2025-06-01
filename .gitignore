@@ -1,0 +1,8 @@
+dist
+tsconfig.tsbuildinfo
+node_modules
+.vscode
+*.tgz
+tsconfig.tsbuildinfo
+package
+.DS_Store
