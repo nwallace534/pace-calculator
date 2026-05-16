@@ -28,3 +28,9 @@ export interface DistanceInputs {
   pace: PaceInput;
   time: PartialTime;
 }
+
+export interface DistanceInAllUnits {
+  inKilometres: Distance;
+  inMetres: Distance;
+  inMiles: Distance;
+}

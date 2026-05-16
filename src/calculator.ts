@@ -2,6 +2,7 @@ import {ConversionConstants, METER_YARD_RATIO} from './conversion.constants';
 
 import {
   Distance,
+  DistanceInAllUnits,
   DistanceInputs,
   DistanceUnit,
   DistanceUnitShorthand,
@@ -12,6 +13,7 @@ import {
   MultiPace,
   PaceInput,
   PaceInputs,
+  Split,
   TimesForPaceInput,
 } from './types/pace';
 import {PartialTime, Time, TimeInputs} from './types/time';
@@ -110,6 +112,48 @@ export const calculateTime = ({distance, pace}: TimeInputs): Time => {
   const totalMillisecondsForDistance = millisecondsPerMeter * distanceInMetres;
 
   return getTimeFromMilliseconds(totalMillisecondsForDistance);
+};
+
+export const getDistanceInAllUnits = (
+  distance: Distance,
+): DistanceInAllUnits => {
+  const inputUnit = distance.distanceUnit;
+  const inputValue = distance.distanceValue;
+
+  const metres = getDistanceInMeters(distance);
+
+  const inKilometres: Distance =
+    inputUnit === DistanceUnit.Kilometres
+      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Kilometres}
+      : {
+          distanceValue:
+            Math.round(
+              (metres / ConversionConstants.MetresInOneKilometre) * 100,
+            ) / 100,
+          distanceUnit: DistanceUnit.Kilometres,
+        };
+
+  const inMetres: Distance =
+    inputUnit === DistanceUnit.Metres
+      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Metres}
+      : {
+          distanceValue: Math.round(metres * 100) / 100,
+          distanceUnit: DistanceUnit.Metres,
+        };
+
+  const inMiles: Distance =
+    inputUnit === DistanceUnit.Miles
+      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Miles}
+      : {
+          distanceValue:
+            Math.round(
+              (MetresToYards(metres) / ConversionConstants.YardsInOneMile) *
+                100,
+            ) / 100,
+          distanceUnit: DistanceUnit.Miles,
+        };
+
+  return {inKilometres, inMetres, inMiles};
 };
 
 export const calculateDistance = ({pace, time}: DistanceInputs): Distance => {

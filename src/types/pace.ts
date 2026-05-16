@@ -14,27 +14,27 @@ export interface PaceInput extends PartialTime {
   unit: DistanceUnit;
 }
 
-export type MultiPace = {
+export interface MultiPace {
   perKilometre: Time;
   perMile: Time;
   speedKph: number;
   speedMph: number;
-};
+}
 
-export type CalculateSplitsInput = {
+export interface CalculateSplitsInput {
   time: PartialTime;
   distance: {
     distanceValue: number;
-    distanceUnit: DistanceUnit; // e.g., Kilometres | Miles | Metres
+    distanceUnit: DistanceUnit;
   };
-  splitInterval?: number; // in the same unit as distanceUnit
-};
+  splitInterval?: number;
+}
 
-export type Split = {
+export interface Split {
   splitNumber: number;
   distance: number; // same unit as input
   time: Time;
-};
+}
 
 export type CalculateSplitsOutput = Split[];
 
