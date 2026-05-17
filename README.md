@@ -1,5 +1,7 @@
 # pace-calculator
 
+[![CI](https://github.com/nwallace534/pace-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/nwallace534/pace-calculator/actions/workflows/ci.yml)
+
 A small, UI-agnostic TypeScript library for running pace, time, distance, and split calculations.
 
 ## Core tenets
