@@ -1,0 +1,8 @@
+dist
+coverage
+tsconfig.tsbuildinfo
+node_modules
+.vscode
+*.tgz
+package
+.DS_Store

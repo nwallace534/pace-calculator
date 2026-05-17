@@ -1,0 +1,52 @@
+{
+  "name": "pace-calculator",
+  "version": "1.0.0",
+  "description": "A small, UI-agnostic TypeScript library for running pace, time, distance and split calculations.",
+  "keywords": [
+    "running",
+    "pace",
+    "pace-calculator",
+    "splits",
+    "marathon",
+    "distance",
+    "speed",
+    "typescript"
+  ],
+  "homepage": "https://github.com/nwallace534/pace-calculator#readme",
+  "bugs": {
+    "url": "https://github.com/nwallace534/pace-calculator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nwallace534/pace-calculator.git"
+  },
+  "license": "MIT",
+  "author": "Nicholas Wallace",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "lint": "gts lint",
+    "clean": "gts clean",
+    "compile": "tsc",
+    "compile:clean": "tsc --build --clean && tsc --build",
+    "fix": "gts fix",
+    "prepare": "npm run compile",
+    "prepublishOnly": "npm test",
+    "pretest": "npm run compile",
+    "posttest": "npm run lint",
+    "test": "jest --coverage"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.8.0",
+    "gts": "^7.0.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.9",
+    "typescript": "^6.0.3"
+  }
+}
