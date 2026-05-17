@@ -21,7 +21,7 @@ npx jest test/calculator.test.ts
 
 The library is intentionally UI-agnostic and has no knowledge of any specific client. It must remain portable — the same package should work equally for a web app, an iOS app, or any other consumer without modification. Keep the public API general; never encode UI-specific assumptions into library logic.
 
-Readability and simplicity take priority. The calculations involve subtle numerical relationships and unit conversions; the code must be easy for a human developer to follow and verify by inspection. Prefer one clear conversion path over multiple convenient shortcuts — consistency matters more than brevity here.
+Readability and simplicity take priority. The code must be easy for a human developer to follow and verify by inspection. Prefer one clear conversion path over multiple convenient shortcuts — consistency matters more than brevity here.
 
 ## Architecture
 
