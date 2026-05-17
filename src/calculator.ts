@@ -13,7 +13,6 @@ import {
   MultiPace,
   PaceInput,
   PaceInputs,
-  Split,
   TimesForPaceInput,
 } from './types/pace';
 import {PartialTime, Time, TimeInputs} from './types/time';

@@ -117,11 +117,11 @@ const timeErrorTestCases: TimeErrorTestCase[] = [
 
 // Parameterized tests for calculateTime
 describe('calculateTime', () => {
-  test.each(timeTestCases)('%s', ({name, input, expected}) => {
+  test.each(timeTestCases)('$name', ({input, expected}) => {
     expect(calculateTime(input)).toStrictEqual(expected);
   });
 
-  test.each(timeErrorTestCases)('%s', ({name, input, error}) => {
+  test.each(timeErrorTestCases)('$name', ({input, error}) => {
     expect(() => calculateTime(input)).toThrow(error);
   });
 });
@@ -235,11 +235,11 @@ const distanceErrorTestCases: DistanceErrorTestCase[] = [
 
 // Parameterized tests for calculateDistance
 describe('calculateDistance', () => {
-  test.each(distanceTestCases)('%s', ({name, input, expected}) => {
+  test.each(distanceTestCases)('$name', ({input, expected}) => {
     expect(calculateDistance(input)).toStrictEqual(expected);
   });
 
-  test.each(distanceErrorTestCases)('%s', ({name, input, error}) => {
+  test.each(distanceErrorTestCases)('$name', ({input, error}) => {
     expect(() => calculateDistance(input)).toThrow(error);
   });
 });
