@@ -1,6 +1,25 @@
 {
   "name": "pace-calculator",
   "version": "0.0.1",
+  "description": "A small, UI-agnostic TypeScript library for running pace, time, distance and split calculations.",
+  "keywords": [
+    "running",
+    "pace",
+    "pace-calculator",
+    "splits",
+    "marathon",
+    "distance",
+    "speed",
+    "typescript"
+  ],
+  "homepage": "https://github.com/nwallace534/pace-calculator#readme",
+  "bugs": {
+    "url": "https://github.com/nwallace534/pace-calculator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nwallace534/pace-calculator.git"
+  },
   "license": "MIT",
   "author": "Nicholas Wallace",
   "main": "dist/index.js",
