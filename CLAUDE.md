@@ -39,7 +39,7 @@ All functions validate inputs and throw `InvalidInputError` (from `src/error.ts`
 
 **Conversion constants** live in `src/conversion.constants.ts`. The single source of truth for distance conversion is `METER_YARD_RATIO` — every distance conversion ultimately passes through meters↔yards. This is deliberate: having one ratio means any floating-point imprecision is consistent and does not compound. Introducing additional direct conversion constants (e.g. a meters-per-mile constant) would create multiple independent paths between units, each with its own rounding characteristics, which could produce subtly inconsistent results. Do not add new conversion constants without a strong reason.
 
-**Publishing**: compiled output goes to `dist/`. `pace-calculator-web` consumes the package via an `npm link` to the local directory during development; publish to npm for production use.
+**Publishing**: compiled output goes to `dist/`. The package is published to npm as `pace-calculator`; consumers install it from the registry. For local development against this library, `npm link` overrides a consumer's installed copy with this working directory.
 
 ### Publishing layout — `rootDir` gotcha
 
