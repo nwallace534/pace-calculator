@@ -40,3 +40,7 @@ All functions validate inputs and throw `InvalidInputError` (from `src/error.ts`
 **Conversion constants** live in `src/conversion.constants.ts`. The single source of truth for distance conversion is `METER_YARD_RATIO` — every distance conversion ultimately passes through metres↔yards. This is deliberate: having one ratio means any floating-point imprecision is consistent and does not compound. Introducing additional direct conversion constants (e.g. a metres-per-mile constant) would create multiple independent paths between units, each with its own rounding characteristics, which could produce subtly inconsistent results. Do not add new conversion constants without a strong reason.
 
 **Publishing**: compiled output goes to `dist/`. `pace-calculator-web` consumes the package via an `npm link` to the local directory during development; publish to npm for production use.
+
+### Publishing layout — `rootDir` gotcha
+
+`tsconfig.json` `rootDir: "src"` keeps the published package clean — **do not remove it.** It makes `tsc` emit a flat `dist/` (`dist/index.js`, matching `main`); without it TypeScript infers the root from all included files, re-nesting output under `dist/src/` and dragging test files into the package. Keep the build's `include` limited to `src/**/*.ts`; verify with `npm pack --dry-run`.
