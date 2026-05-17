@@ -2,9 +2,9 @@ import {PaceInput} from './pace';
 import {PartialTime} from './time';
 
 export enum DistanceUnit {
-  Kilometres = 'Kilometres',
+  Kilometers = 'Kilometers',
   Miles = 'Miles',
-  Metres = 'Metres',
+  Meters = 'Meters',
 }
 
 export enum ShorthandUnit {
@@ -14,9 +14,9 @@ export enum ShorthandUnit {
 }
 
 export const DistanceUnitShorthand: Record<DistanceUnit, ShorthandUnit> = {
-  [DistanceUnit.Kilometres]: ShorthandUnit.K,
+  [DistanceUnit.Kilometers]: ShorthandUnit.K,
   [DistanceUnit.Miles]: ShorthandUnit.mi,
-  [DistanceUnit.Metres]: ShorthandUnit.M,
+  [DistanceUnit.Meters]: ShorthandUnit.M,
 };
 
 export interface Distance {
@@ -30,7 +30,7 @@ export interface DistanceInputs {
 }
 
 export interface DistanceInAllUnits {
-  inKilometres: Distance;
-  inMetres: Distance;
+  inKilometers: Distance;
+  inMeters: Distance;
   inMiles: Distance;
 }

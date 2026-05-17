@@ -18,8 +18,8 @@ const timeTestCases: TimeTestCase[] = [
   {
     name: '20 min 5K time',
     input: {
-      distance: {distanceUnit: DistanceUnit.Kilometres, distanceValue: 5},
-      pace: {minutes: 4, unit: DistanceUnit.Kilometres},
+      distance: {distanceUnit: DistanceUnit.Kilometers, distanceValue: 5},
+      pace: {minutes: 4, unit: DistanceUnit.Kilometers},
     },
     expected: {
       hours: 0,
@@ -31,12 +31,12 @@ const timeTestCases: TimeTestCase[] = [
   {
     name: 'sub 40 min 10K time',
     input: {
-      distance: {distanceUnit: DistanceUnit.Kilometres, distanceValue: 10},
+      distance: {distanceUnit: DistanceUnit.Kilometers, distanceValue: 10},
       pace: {
         minutes: 3,
         seconds: 59,
         milliseconds: 999,
-        unit: DistanceUnit.Kilometres,
+        unit: DistanceUnit.Kilometers,
       },
     },
     expected: {
@@ -49,12 +49,12 @@ const timeTestCases: TimeTestCase[] = [
   {
     name: 'sub 90 min half marathon time',
     input: {
-      distance: {distanceUnit: DistanceUnit.Kilometres, distanceValue: 21.1},
+      distance: {distanceUnit: DistanceUnit.Kilometers, distanceValue: 21.1},
       pace: {
         minutes: 4,
         seconds: 15,
         milliseconds: 0,
-        unit: DistanceUnit.Kilometres,
+        unit: DistanceUnit.Kilometers,
       },
     },
     expected: {
@@ -82,10 +82,10 @@ const timeTestCases: TimeTestCase[] = [
     },
   },
   {
-    name: '100m sprint at 0.1 s/metre pace',
+    name: '100m sprint at 0.1 s/meter pace',
     input: {
-      distance: {distanceUnit: DistanceUnit.Metres, distanceValue: 100},
-      pace: {milliseconds: 100, unit: DistanceUnit.Metres},
+      distance: {distanceUnit: DistanceUnit.Meters, distanceValue: 100},
+      pace: {milliseconds: 100, unit: DistanceUnit.Meters},
     },
     expected: {
       hours: 0,
@@ -122,7 +122,7 @@ const timeErrorTestCases: TimeErrorTestCase[] = [
   {
     name: 'invalid distance input calculation throws error',
     input: {
-      distance: {distanceUnit: DistanceUnit.Kilometres, distanceValue: -5.4},
+      distance: {distanceUnit: DistanceUnit.Kilometers, distanceValue: -5.4},
       pace: {unit: DistanceUnit.Miles, minutes: 5},
     },
     error: 'Distance value must be greater than zero.',
@@ -150,12 +150,12 @@ const distanceTestCases: DistanceTestCase[] = [
   {
     name: '20 min at 4.00 min/k distance',
     input: {
-      pace: {minutes: 4, unit: DistanceUnit.Kilometres},
+      pace: {minutes: 4, unit: DistanceUnit.Kilometers},
       time: {minutes: 20},
     },
     expected: {
       distanceValue: 5,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     },
   },
   {
@@ -165,13 +165,13 @@ const distanceTestCases: DistanceTestCase[] = [
         minutes: 3,
         seconds: 59,
         milliseconds: 999,
-        unit: DistanceUnit.Kilometres,
+        unit: DistanceUnit.Kilometers,
       },
       time: {minutes: 40},
     },
     expected: {
       distanceValue: 10,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     },
   },
   {
@@ -207,14 +207,14 @@ const distanceTestCases: DistanceTestCase[] = [
     },
   },
   {
-    name: '100m at 0.1 s/metre pace',
+    name: '100m at 0.1 s/meter pace',
     input: {
-      pace: {milliseconds: 100, unit: DistanceUnit.Metres},
+      pace: {milliseconds: 100, unit: DistanceUnit.Meters},
       time: {seconds: 10},
     },
     expected: {
       distanceValue: 100,
-      distanceUnit: DistanceUnit.Metres,
+      distanceUnit: DistanceUnit.Meters,
     },
   },
 ];
@@ -271,7 +271,7 @@ describe('calculateDistance', () => {
 
 describe('getTimesForPace', () => {
   it('returns correct times for default standard distances with a given pace (min/km)', () => {
-    const pace = {minutes: 4, unit: DistanceUnit.Kilometres};
+    const pace = {minutes: 4, unit: DistanceUnit.Kilometers};
     const result = getTimesForPace({pace});
 
     expect(result['5K']).toStrictEqual({
@@ -301,15 +301,15 @@ describe('getTimesForPace', () => {
   });
 
   it('returns correct times for custom standard distances', () => {
-    const pace = {minutes: 5, unit: DistanceUnit.Kilometres};
+    const pace = {minutes: 5, unit: DistanceUnit.Kilometers};
     const distances = {
-      '1 Kilometre UK spelling': {
+      '1 Kilometer UK spelling': {
         distanceValue: 1,
-        distanceUnit: DistanceUnit.Kilometres,
+        distanceUnit: DistanceUnit.Kilometers,
       },
       '1 Kilometer US spelling': {
         distanceValue: 2,
-        distanceUnit: DistanceUnit.Kilometres,
+        distanceUnit: DistanceUnit.Kilometers,
       },
 
       '3.1 mile aka a 5K': {
@@ -320,7 +320,7 @@ describe('getTimesForPace', () => {
 
     const result = getTimesForPace({pace, distances});
 
-    expect(result['1 Kilometre UK spelling']).toStrictEqual({
+    expect(result['1 Kilometer UK spelling']).toStrictEqual({
       hours: 0,
       minutes: 5,
       seconds: 0,
@@ -342,17 +342,17 @@ describe('getTimesForPace', () => {
 
   it('throws if pace is invalid', () => {
     expect(() =>
-      getTimesForPace({pace: {unit: DistanceUnit.Kilometres}}),
+      getTimesForPace({pace: {unit: DistanceUnit.Kilometers}}),
     ).toThrow();
   });
 
   it('throws if a distance in standardDistances is invalid', () => {
-    const pace = {minutes: 4, unit: DistanceUnit.Kilometres};
+    const pace = {minutes: 4, unit: DistanceUnit.Kilometers};
 
     const invalidDistances = {
       'Invalid Distance': {
         distanceValue: -5,
-        distanceUnit: DistanceUnit.Kilometres,
+        distanceUnit: DistanceUnit.Kilometers,
       },
     };
 
@@ -366,10 +366,10 @@ describe('calculatePace', () => {
   it('calculates correct pace and speed for 20 min 5K', () => {
     const result = calculatePace({
       time: {minutes: 20},
-      distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometres},
+      distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
     });
 
-    expect(result.perKilometre).toStrictEqual({
+    expect(result.perKilometer).toStrictEqual({
       hours: 0,
       minutes: 4,
       seconds: 0,
@@ -397,7 +397,7 @@ describe('calculatePace', () => {
       seconds: 52,
       milliseconds: expect.any(Number),
     });
-    expect(result.perKilometre).toMatchObject({
+    expect(result.perKilometer).toMatchObject({
       hours: 0,
       minutes: expect.any(Number),
       seconds: expect.any(Number),
@@ -411,7 +411,7 @@ describe('calculatePace', () => {
     expect(() =>
       calculatePace({
         time: {minutes: -1},
-        distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometres},
+        distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
       }),
     ).toThrow();
   });
@@ -420,7 +420,7 @@ describe('calculatePace', () => {
     expect(() =>
       calculatePace({
         time: {minutes: 20},
-        distance: {distanceValue: 0, distanceUnit: DistanceUnit.Kilometres},
+        distance: {distanceValue: 0, distanceUnit: DistanceUnit.Kilometers},
       }),
     ).toThrow();
   });
@@ -428,10 +428,10 @@ describe('calculatePace', () => {
   it('calculates correct pace for 10K in 40:00', () => {
     const result = calculatePace({
       time: {minutes: 40},
-      distance: {distanceValue: 10, distanceUnit: DistanceUnit.Kilometres},
+      distance: {distanceValue: 10, distanceUnit: DistanceUnit.Kilometers},
     });
 
-    expect(result.perKilometre).toStrictEqual({
+    expect(result.perKilometer).toStrictEqual({
       hours: 0,
       minutes: 4,
       seconds: 0,
@@ -460,7 +460,7 @@ describe('calculateSplits', () => {
   it('calculates correct splits for 5K in 20:00 with 1km splits', () => {
     const splits = calculateSplits({
       time: {minutes: 20},
-      distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometres},
+      distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
       splitInterval: 1,
     });
 
@@ -498,7 +498,7 @@ describe('calculateSplits', () => {
   it('calculates correct splits for 1500m in 5:00 with 500m splits', () => {
     const splits = calculateSplits({
       time: {minutes: 5},
-      distance: {distanceValue: 1500, distanceUnit: DistanceUnit.Metres},
+      distance: {distanceValue: 1500, distanceUnit: DistanceUnit.Meters},
       splitInterval: 500,
     });
 
@@ -519,7 +519,7 @@ describe('calculateSplits', () => {
     expect(() =>
       calculateSplits({
         time: {minutes: -1},
-        distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometres},
+        distance: {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
       }),
     ).toThrow();
   });
@@ -528,7 +528,7 @@ describe('calculateSplits', () => {
     expect(() =>
       calculateSplits({
         time: {minutes: 20},
-        distance: {distanceValue: 0, distanceUnit: DistanceUnit.Kilometres},
+        distance: {distanceValue: 0, distanceUnit: DistanceUnit.Kilometers},
       }),
     ).toThrow();
   });
@@ -536,7 +536,7 @@ describe('calculateSplits', () => {
   it('returns only one split if splitInterval is greater than distance', () => {
     const splits = calculateSplits({
       time: {minutes: 10},
-      distance: {distanceValue: 2, distanceUnit: DistanceUnit.Kilometres},
+      distance: {distanceValue: 2, distanceUnit: DistanceUnit.Kilometers},
       splitInterval: 5,
     });
     expect(splits).toHaveLength(1);
@@ -559,19 +559,19 @@ describe('calculateSplits', () => {
 });
 
 describe('getDistanceInAllUnits', () => {
-  it('converts a kilometre distance into all units', () => {
+  it('converts a kilometer distance into all units', () => {
     const result = getDistanceInAllUnits({
       distanceValue: 5,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     });
 
-    expect(result.inKilometres).toStrictEqual({
+    expect(result.inKilometers).toStrictEqual({
       distanceValue: 5,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     });
-    expect(result.inMetres).toStrictEqual({
+    expect(result.inMeters).toStrictEqual({
       distanceValue: 5000,
-      distanceUnit: DistanceUnit.Metres,
+      distanceUnit: DistanceUnit.Meters,
     });
     expect(result.inMiles).toStrictEqual({
       distanceValue: 3.11,
@@ -585,13 +585,13 @@ describe('getDistanceInAllUnits', () => {
       distanceUnit: DistanceUnit.Miles,
     });
 
-    expect(result.inKilometres).toStrictEqual({
+    expect(result.inKilometers).toStrictEqual({
       distanceValue: 1.61,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     });
-    expect(result.inMetres).toStrictEqual({
+    expect(result.inMeters).toStrictEqual({
       distanceValue: 1609.35,
-      distanceUnit: DistanceUnit.Metres,
+      distanceUnit: DistanceUnit.Meters,
     });
     expect(result.inMiles).toStrictEqual({
       distanceValue: 1,
@@ -599,19 +599,19 @@ describe('getDistanceInAllUnits', () => {
     });
   });
 
-  it('converts a metre distance into all units', () => {
+  it('converts a meter distance into all units', () => {
     const result = getDistanceInAllUnits({
       distanceValue: 3000,
-      distanceUnit: DistanceUnit.Metres,
+      distanceUnit: DistanceUnit.Meters,
     });
 
-    expect(result.inKilometres).toStrictEqual({
+    expect(result.inKilometers).toStrictEqual({
       distanceValue: 3,
-      distanceUnit: DistanceUnit.Kilometres,
+      distanceUnit: DistanceUnit.Kilometers,
     });
-    expect(result.inMetres).toStrictEqual({
+    expect(result.inMeters).toStrictEqual({
       distanceValue: 3000,
-      distanceUnit: DistanceUnit.Metres,
+      distanceUnit: DistanceUnit.Meters,
     });
     expect(result.inMiles).toStrictEqual({
       distanceValue: 1.86,

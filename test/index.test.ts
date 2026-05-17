@@ -13,8 +13,8 @@ describe('package entry point', () => {
   });
 
   it('re-exports the DistanceUnit enum', () => {
-    expect(paceCalculator.DistanceUnit.Kilometres).toBeDefined();
+    expect(paceCalculator.DistanceUnit.Kilometers).toBeDefined();
     expect(paceCalculator.DistanceUnit.Miles).toBeDefined();
-    expect(paceCalculator.DistanceUnit.Metres).toBeDefined();
+    expect(paceCalculator.DistanceUnit.Meters).toBeDefined();
   });
 });

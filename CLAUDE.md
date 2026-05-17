@@ -25,7 +25,7 @@ Readability and simplicity take priority. The code must be easy for a human deve
 
 ## Architecture
 
-A pure TypeScript library with no runtime dependencies. All time values are converted to milliseconds as an intermediate unit before any calculation, then converted back to `{ hours, minutes, seconds, milliseconds }`. All distance values are converted to metres as an intermediate unit.
+A pure TypeScript library with no runtime dependencies. All time values are converted to milliseconds as an intermediate unit before any calculation, then converted back to `{ hours, minutes, seconds, milliseconds }`. All distance values are converted to meters as an intermediate unit.
 
 **Public API** (exported from `src/index.ts`):
 - `calculatePace({ time, distance })` → `MultiPace` (per-km, per-mile, kph, mph)
@@ -37,7 +37,7 @@ A pure TypeScript library with no runtime dependencies. All time values are conv
 
 All functions validate inputs and throw `InvalidInputError` (from `src/error.ts`) for bad values before performing any calculation.
 
-**Conversion constants** live in `src/conversion.constants.ts`. The single source of truth for distance conversion is `METER_YARD_RATIO` — every distance conversion ultimately passes through metres↔yards. This is deliberate: having one ratio means any floating-point imprecision is consistent and does not compound. Introducing additional direct conversion constants (e.g. a metres-per-mile constant) would create multiple independent paths between units, each with its own rounding characteristics, which could produce subtly inconsistent results. Do not add new conversion constants without a strong reason.
+**Conversion constants** live in `src/conversion.constants.ts`. The single source of truth for distance conversion is `METER_YARD_RATIO` — every distance conversion ultimately passes through meters↔yards. This is deliberate: having one ratio means any floating-point imprecision is consistent and does not compound. Introducing additional direct conversion constants (e.g. a meters-per-mile constant) would create multiple independent paths between units, each with its own rounding characteristics, which could produce subtly inconsistent results. Do not add new conversion constants without a strong reason.
 
 **Publishing**: compiled output goes to `dist/`. `pace-calculator-web` consumes the package via an `npm link` to the local directory during development; publish to npm for production use.
 

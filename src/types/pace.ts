@@ -15,7 +15,7 @@ export interface PaceInput extends PartialTime {
 }
 
 export interface MultiPace {
-  perKilometre: Time;
+  perKilometer: Time;
   perMile: Time;
   speedKph: number;
   speedMph: number;

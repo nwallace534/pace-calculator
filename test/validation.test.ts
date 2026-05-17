@@ -71,7 +71,7 @@ describe('validatePace', () => {
         minutes: 5,
         seconds: 0,
         milliseconds: 0,
-        unit: DistanceUnit.Kilometres,
+        unit: DistanceUnit.Kilometers,
       }),
     ).not.toThrow();
   });
@@ -115,7 +115,7 @@ describe('validateDistance', () => {
     expect(() =>
       validateDistance({
         distanceValue: 5,
-        distanceUnit: DistanceUnit.Kilometres,
+        distanceUnit: DistanceUnit.Kilometers,
       }),
     ).not.toThrow();
   });

@@ -19,8 +19,8 @@ import {PartialTime, Time, TimeInputs} from './types/time';
 import {validatePace, validateTime, validateDistance} from './validation';
 
 const defaultDistanceList: Distance[] = [
-  {distanceValue: 5, distanceUnit: DistanceUnit.Kilometres},
-  {distanceValue: 10, distanceUnit: DistanceUnit.Kilometres},
+  {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
+  {distanceValue: 10, distanceUnit: DistanceUnit.Kilometers},
   {distanceValue: 13.1, distanceUnit: DistanceUnit.Miles}, // half
   {distanceValue: 26.2, distanceUnit: DistanceUnit.Miles}, // full
 ];
@@ -38,29 +38,29 @@ export const calculatePace = ({time, distance}: PaceInputs): MultiPace => {
   validateTime(time);
   validateDistance(distance);
 
-  const distanceInMetres = getDistanceInMeters(distance);
+  const distanceInMeters = getDistanceInMeters(distance);
   const timeInMilliseconds = getTimeInMilliseconds(time);
-  const millisecondsPerMeter = timeInMilliseconds / distanceInMetres;
+  const millisecondsPerMeter = timeInMilliseconds / distanceInMeters;
 
   // Conversion constants
-  const metresPerKilometre = ConversionConstants.MetresInOneKilometre;
-  const metresPerMile =
-    ConversionConstants.YardsInOneMile / ConversionConstants.YardsInOneMetre;
+  const metersPerKilometer = ConversionConstants.MetersInOneKilometer;
+  const metersPerMile =
+    ConversionConstants.YardsInOneMile / ConversionConstants.YardsInOneMeter;
 
   // Calculate paces
-  const millisecondsPerKilometre = millisecondsPerMeter * metresPerKilometre;
-  const millisecondsPerMile = millisecondsPerMeter * metresPerMile;
+  const millisecondsPerKilometer = millisecondsPerMeter * metersPerKilometer;
+  const millisecondsPerMile = millisecondsPerMeter * metersPerMile;
 
   // Calculate speeds
   const hours = timeInMilliseconds / (1000 * 60 * 60);
-  const kilometres = distanceInMetres / metresPerKilometre;
-  const miles = distanceInMetres / metresPerMile;
+  const kilometers = distanceInMeters / metersPerKilometer;
+  const miles = distanceInMeters / metersPerMile;
 
-  const speedKph = Math.round((kilometres / hours) * 100) / 100;
+  const speedKph = Math.round((kilometers / hours) * 100) / 100;
   const speedMph = Math.round((miles / hours) * 100) / 100;
 
   return {
-    perKilometre: getTimeFromMilliseconds(millisecondsPerKilometre),
+    perKilometer: getTimeFromMilliseconds(millisecondsPerKilometer),
     perMile: getTimeFromMilliseconds(millisecondsPerMile),
     speedKph,
     speedMph,
@@ -84,29 +84,29 @@ export const calculateTime = ({distance, pace}: TimeInputs): Time => {
   validatePace(pace);
   validateDistance(distance);
 
-  const distanceInMetres = getDistanceInMeters(distance);
+  const distanceInMeters = getDistanceInMeters(distance);
   const paceInMilliseconds = getTimeInMilliseconds(pace);
 
   let millisecondsPerMeter: number;
 
   switch (pace.unit) {
-    case DistanceUnit.Metres:
+    case DistanceUnit.Meters:
       millisecondsPerMeter = paceInMilliseconds;
       break;
-    case DistanceUnit.Kilometres:
+    case DistanceUnit.Kilometers:
       millisecondsPerMeter =
-        paceInMilliseconds / ConversionConstants.MetresInOneKilometre;
+        paceInMilliseconds / ConversionConstants.MetersInOneKilometer;
       break;
     case DistanceUnit.Miles:
       millisecondsPerMeter =
         paceInMilliseconds /
         (ConversionConstants.YardsInOneMile /
-          ConversionConstants.YardsInOneMetre);
+          ConversionConstants.YardsInOneMeter);
 
       break;
   }
 
-  const totalMillisecondsForDistance = millisecondsPerMeter * distanceInMetres;
+  const totalMillisecondsForDistance = millisecondsPerMeter * distanceInMeters;
 
   return getTimeFromMilliseconds(totalMillisecondsForDistance);
 };
@@ -117,25 +117,25 @@ export const getDistanceInAllUnits = (
   const inputUnit = distance.distanceUnit;
   const inputValue = distance.distanceValue;
 
-  const metres = getDistanceInMeters(distance);
+  const meters = getDistanceInMeters(distance);
 
-  const inKilometres: Distance =
-    inputUnit === DistanceUnit.Kilometres
-      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Kilometres}
+  const inKilometers: Distance =
+    inputUnit === DistanceUnit.Kilometers
+      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Kilometers}
       : {
           distanceValue:
             Math.round(
-              (metres / ConversionConstants.MetresInOneKilometre) * 100,
+              (meters / ConversionConstants.MetersInOneKilometer) * 100,
             ) / 100,
-          distanceUnit: DistanceUnit.Kilometres,
+          distanceUnit: DistanceUnit.Kilometers,
         };
 
-  const inMetres: Distance =
-    inputUnit === DistanceUnit.Metres
-      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Metres}
+  const inMeters: Distance =
+    inputUnit === DistanceUnit.Meters
+      ? {distanceValue: inputValue, distanceUnit: DistanceUnit.Meters}
       : {
-          distanceValue: Math.round(metres * 100) / 100,
-          distanceUnit: DistanceUnit.Metres,
+          distanceValue: Math.round(meters * 100) / 100,
+          distanceUnit: DistanceUnit.Meters,
         };
 
   const inMiles: Distance =
@@ -144,13 +144,13 @@ export const getDistanceInAllUnits = (
       : {
           distanceValue:
             Math.round(
-              (MetresToYards(metres) / ConversionConstants.YardsInOneMile) *
+              (MetersToYards(meters) / ConversionConstants.YardsInOneMile) *
                 100,
             ) / 100,
           distanceUnit: DistanceUnit.Miles,
         };
 
-  return {inKilometres, inMetres, inMiles};
+  return {inKilometers, inMeters, inMiles};
 };
 
 export const calculateDistance = ({pace, time}: DistanceInputs): Distance => {
@@ -183,9 +183,9 @@ export const calculateSplits = ({
     unit === DistanceUnit.Miles
       ? splitInterval *
         (ConversionConstants.YardsInOneMile /
-          ConversionConstants.YardsInOneMetre)
-      : unit === DistanceUnit.Kilometres
-        ? splitInterval * ConversionConstants.MetresInOneKilometre
+          ConversionConstants.YardsInOneMeter)
+      : unit === DistanceUnit.Kilometers
+        ? splitInterval * ConversionConstants.MetersInOneKilometer
         : splitInterval; // if already in meters
 
   const splits: CalculateSplitsOutput = [];
@@ -226,15 +226,15 @@ const getDistanceInUnitFormat = (
   let distanceValue: number;
 
   switch (distanceUnit) {
-    case DistanceUnit.Kilometres:
+    case DistanceUnit.Kilometers:
       distanceValue =
-        totalMetersDistance / ConversionConstants.MetresInOneKilometre;
+        totalMetersDistance / ConversionConstants.MetersInOneKilometer;
       break;
     case DistanceUnit.Miles:
       distanceValue =
-        MetresToYards(totalMetersDistance) / ConversionConstants.YardsInOneMile;
+        MetersToYards(totalMetersDistance) / ConversionConstants.YardsInOneMile;
       break;
-    case DistanceUnit.Metres:
+    case DistanceUnit.Meters:
       distanceValue = totalMetersDistance;
       break;
   }
@@ -247,22 +247,22 @@ const getDistanceInUnitFormat = (
   };
 };
 
-const MetresToYards = (metres: number) => {
-  return metres / METER_YARD_RATIO;
+const MetersToYards = (meters: number) => {
+  return meters / METER_YARD_RATIO;
 };
 
 const getPaceInMetersPerMillisecond = (pace: PaceInput): number => {
   const paceInMilliseconds = getTimeInMilliseconds(pace);
 
   switch (pace.unit) {
-    case DistanceUnit.Metres:
+    case DistanceUnit.Meters:
       return 1 / paceInMilliseconds;
-    case DistanceUnit.Kilometres:
-      return ConversionConstants.MetresInOneKilometre / paceInMilliseconds;
+    case DistanceUnit.Kilometers:
+      return ConversionConstants.MetersInOneKilometer / paceInMilliseconds;
     case DistanceUnit.Miles:
       return (
         ConversionConstants.YardsInOneMile /
-        ConversionConstants.YardsInOneMetre /
+        ConversionConstants.YardsInOneMeter /
         paceInMilliseconds
       );
   }
@@ -279,12 +279,12 @@ const getTimeFromMilliseconds = (totalMilliseconds: number): Time => {
 
 const getDistanceInMeters = (distance: Distance): number => {
   switch (distance.distanceUnit) {
-    case DistanceUnit.Kilometres:
-      return distance.distanceValue * ConversionConstants.MetresInOneKilometre;
+    case DistanceUnit.Kilometers:
+      return distance.distanceValue * ConversionConstants.MetersInOneKilometer;
     case DistanceUnit.Miles:
       return (
         (distance.distanceValue * ConversionConstants.YardsInOneMile) /
-        ConversionConstants.YardsInOneMetre
+        ConversionConstants.YardsInOneMeter
       );
     default:
       return distance.distanceValue;
