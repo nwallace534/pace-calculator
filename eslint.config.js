@@ -1,7 +1,8 @@
 module.exports = [
-  // `dist/` is compiled output; `package/` is a stray npm-pack extraction.
+  // `dist/` and `coverage/` are generated output; `package/` is a stray
+  // npm-pack extraction.
   {
-    ignores: ['dist/', 'package/'],
+    ignores: ['dist/', 'coverage/', 'package/'],
   },
   ...require('gts'),
   // gts points the TS parser at tsconfig.json, which only includes `src/`.

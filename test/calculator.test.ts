@@ -4,6 +4,7 @@ import {
   calculateDistance,
   calculateSplits,
   getTimesForPace,
+  getDistanceInAllUnits,
 } from '../src/calculator';
 import {DistanceUnit} from '../src/types/distance';
 
@@ -78,6 +79,19 @@ const timeTestCases: TimeTestCase[] = [
       minutes: 59,
       seconds: 54,
       milliseconds: 400,
+    },
+  },
+  {
+    name: '100m sprint at 0.1 s/metre pace',
+    input: {
+      distance: {distanceUnit: DistanceUnit.Metres, distanceValue: 100},
+      pace: {milliseconds: 100, unit: DistanceUnit.Metres},
+    },
+    expected: {
+      hours: 0,
+      minutes: 0,
+      seconds: 10,
+      milliseconds: 0,
     },
   },
 ];
@@ -190,6 +204,17 @@ const distanceTestCases: DistanceTestCase[] = [
     expected: {
       distanceValue: 1,
       distanceUnit: DistanceUnit.Miles,
+    },
+  },
+  {
+    name: '100m at 0.1 s/metre pace',
+    input: {
+      pace: {milliseconds: 100, unit: DistanceUnit.Metres},
+      time: {seconds: 10},
+    },
+    expected: {
+      distanceValue: 100,
+      distanceUnit: DistanceUnit.Metres,
     },
   },
 ];
@@ -529,6 +554,68 @@ describe('calculateSplits', () => {
       splitNumber: 3,
       distance: 3,
       time: {hours: 0, minutes: 20, seconds: 36, milliseconds: 527},
+    });
+  });
+});
+
+describe('getDistanceInAllUnits', () => {
+  it('converts a kilometre distance into all units', () => {
+    const result = getDistanceInAllUnits({
+      distanceValue: 5,
+      distanceUnit: DistanceUnit.Kilometres,
+    });
+
+    expect(result.inKilometres).toStrictEqual({
+      distanceValue: 5,
+      distanceUnit: DistanceUnit.Kilometres,
+    });
+    expect(result.inMetres).toStrictEqual({
+      distanceValue: 5000,
+      distanceUnit: DistanceUnit.Metres,
+    });
+    expect(result.inMiles).toStrictEqual({
+      distanceValue: 3.11,
+      distanceUnit: DistanceUnit.Miles,
+    });
+  });
+
+  it('converts a mile distance into all units', () => {
+    const result = getDistanceInAllUnits({
+      distanceValue: 1,
+      distanceUnit: DistanceUnit.Miles,
+    });
+
+    expect(result.inKilometres).toStrictEqual({
+      distanceValue: 1.61,
+      distanceUnit: DistanceUnit.Kilometres,
+    });
+    expect(result.inMetres).toStrictEqual({
+      distanceValue: 1609.35,
+      distanceUnit: DistanceUnit.Metres,
+    });
+    expect(result.inMiles).toStrictEqual({
+      distanceValue: 1,
+      distanceUnit: DistanceUnit.Miles,
+    });
+  });
+
+  it('converts a metre distance into all units', () => {
+    const result = getDistanceInAllUnits({
+      distanceValue: 3000,
+      distanceUnit: DistanceUnit.Metres,
+    });
+
+    expect(result.inKilometres).toStrictEqual({
+      distanceValue: 3,
+      distanceUnit: DistanceUnit.Kilometres,
+    });
+    expect(result.inMetres).toStrictEqual({
+      distanceValue: 3000,
+      distanceUnit: DistanceUnit.Metres,
+    });
+    expect(result.inMiles).toStrictEqual({
+      distanceValue: 1.86,
+      distanceUnit: DistanceUnit.Miles,
     });
   });
 });

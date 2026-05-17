@@ -12,9 +12,10 @@
     "compile:clean": "tsc --build --clean && tsc --build",
     "fix": "gts fix",
     "prepare": "npm run compile",
+    "prepublishOnly": "npm test",
     "pretest": "npm run compile",
     "posttest": "npm run lint",
-    "test": "jest"
+    "test": "jest --coverage"
   },
   "files": [
     "dist",

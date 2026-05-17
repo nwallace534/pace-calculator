@@ -104,8 +104,6 @@ export const calculateTime = ({distance, pace}: TimeInputs): Time => {
           ConversionConstants.YardsInOneMetre);
 
       break;
-    default:
-      throw new Error('Invalid distance unit');
   }
 
   const totalMillisecondsForDistance = millisecondsPerMeter * distanceInMetres;
@@ -225,7 +223,7 @@ const getDistanceInUnitFormat = (
   totalMetersDistance: number,
   distanceUnit: DistanceUnit,
 ) => {
-  let distanceValue;
+  let distanceValue: number;
 
   switch (distanceUnit) {
     case DistanceUnit.Kilometres:
@@ -239,8 +237,6 @@ const getDistanceInUnitFormat = (
     case DistanceUnit.Metres:
       distanceValue = totalMetersDistance;
       break;
-    default:
-      distanceValue = 0;
   }
 
   distanceValue = Math.round(distanceValue * 100) / 100;
@@ -255,22 +251,21 @@ const MetresToYards = (metres: number) => {
   return metres / METER_YARD_RATIO;
 };
 
-const getPaceInMetersPerMillisecond = (pace: PaceInput) => {
+const getPaceInMetersPerMillisecond = (pace: PaceInput): number => {
   const paceInMilliseconds = getTimeInMilliseconds(pace);
 
-  let metersPerMillisecond;
-
-  if (pace.unit === DistanceUnit.Miles) {
-    metersPerMillisecond =
-      ConversionConstants.YardsInOneMile /
-      ConversionConstants.YardsInOneMetre /
-      paceInMilliseconds;
-  } else {
-    metersPerMillisecond =
-      ConversionConstants.MetresInOneKilometre / paceInMilliseconds;
+  switch (pace.unit) {
+    case DistanceUnit.Metres:
+      return 1 / paceInMilliseconds;
+    case DistanceUnit.Kilometres:
+      return ConversionConstants.MetresInOneKilometre / paceInMilliseconds;
+    case DistanceUnit.Miles:
+      return (
+        ConversionConstants.YardsInOneMile /
+        ConversionConstants.YardsInOneMetre /
+        paceInMilliseconds
+      );
   }
-
-  return metersPerMillisecond;
 };
 
 const getTimeFromMilliseconds = (totalMilliseconds: number): Time => {
