@@ -1,6 +1,6 @@
 {
   "name": "pace-calculator",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A small, UI-agnostic TypeScript library for running pace, time, distance and split calculations.",
   "keywords": [
     "running",
