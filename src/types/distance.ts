@@ -7,18 +7,6 @@ export enum DistanceUnit {
   Meters = 'Meters',
 }
 
-export enum ShorthandUnit {
-  K = 'K',
-  M = 'M',
-  mi = 'mi',
-}
-
-export const DistanceUnitShorthand: Record<DistanceUnit, ShorthandUnit> = {
-  [DistanceUnit.Kilometers]: ShorthandUnit.K,
-  [DistanceUnit.Miles]: ShorthandUnit.mi,
-  [DistanceUnit.Meters]: ShorthandUnit.M,
-};
-
 export interface Distance {
   distanceValue: number;
   distanceUnit: DistanceUnit;

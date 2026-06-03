@@ -5,7 +5,6 @@ import {
   DistanceInAllUnits,
   DistanceInputs,
   DistanceUnit,
-  DistanceUnitShorthand,
 } from './types/distance';
 import {
   CalculateSplitsInput,
@@ -18,21 +17,12 @@ import {
 import {PartialTime, Time, TimeInputs} from './types/time';
 import {validatePace, validateTime, validateDistance} from './validation';
 
-const defaultDistanceList: Distance[] = [
-  {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
-  {distanceValue: 10, distanceUnit: DistanceUnit.Kilometers},
-  {distanceValue: 13.1, distanceUnit: DistanceUnit.Miles}, // half
-  {distanceValue: 26.2, distanceUnit: DistanceUnit.Miles}, // full
-];
-
-const defaultDistances: Record<string, Distance> = defaultDistanceList.reduce(
-  (acc, dist) => {
-    acc[`${dist.distanceValue}${DistanceUnitShorthand[dist.distanceUnit]}`] =
-      dist;
-    return acc;
-  },
-  {} as Record<string, Distance>,
-);
+const defaultDistances: Record<string, Distance> = {
+  '5km': {distanceValue: 5, distanceUnit: DistanceUnit.Kilometers},
+  '10km': {distanceValue: 10, distanceUnit: DistanceUnit.Kilometers},
+  '13.1mi': {distanceValue: 13.1, distanceUnit: DistanceUnit.Miles},
+  '26.2mi': {distanceValue: 26.2, distanceUnit: DistanceUnit.Miles},
+};
 
 export const calculatePace = ({time, distance}: PaceInputs): MultiPace => {
   validateTime(time);

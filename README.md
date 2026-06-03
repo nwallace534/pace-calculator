@@ -45,15 +45,15 @@ const pace = calculatePace({
 
 The most useful function: give it a pace and get the finish time for a whole set of distances at once.
 
-Called with just a pace, it uses a default set of standard races — 5K, 10K, half and full marathon:
+Called with just a pace, it uses a default set of standard races — 5km, 10km, half and full marathon:
 
 ```ts
 import {getTimesForPace, DistanceUnit} from 'pace-calculator';
 
 getTimesForPace({pace: {minutes: 4, unit: DistanceUnit.Kilometers}});
 // → {
-//     '5K': {hours: 0, minutes: 20, seconds: 0, milliseconds: 0},
-//     '10K': {hours: 0, minutes: 40, seconds: 0, milliseconds: 0},
+//     '5km': {hours: 0, minutes: 20, seconds: 0, milliseconds: 0},
+//     '10km': {hours: 0, minutes: 40, seconds: 0, milliseconds: 0},
 //     '13.1mi': {hours: 1, minutes: 24, seconds: 19, milliseconds: 793},
 //     '26.2mi': {hours: 2, minutes: 48, seconds: 39, milliseconds: 586},
 //   }
