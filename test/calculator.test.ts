@@ -274,13 +274,13 @@ describe('getTimesForPace', () => {
     const pace = {minutes: 4, unit: DistanceUnit.Kilometers};
     const result = getTimesForPace({pace});
 
-    expect(result['5K']).toStrictEqual({
+    expect(result['5km']).toStrictEqual({
       hours: 0,
       minutes: 20,
       seconds: 0,
       milliseconds: 0,
     });
-    expect(result['10K']).toStrictEqual({
+    expect(result['10km']).toStrictEqual({
       hours: 0,
       minutes: 40,
       seconds: 0,
